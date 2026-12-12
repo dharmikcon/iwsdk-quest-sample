@@ -39,7 +39,7 @@ export default defineAssets({
   'gallery-set': createGallerySet(),
   'sideboard-set': createSideboardSet(),
   nikhil: {
-    url: publicAssetUrl('nikhil.glb'),
+    url: publicAssetUrl('nikhil-121.glb'),
     type: AssetType.GLTF,
     name: 'Nikhil',
     priority: 'lazy',

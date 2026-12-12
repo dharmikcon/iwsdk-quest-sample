@@ -3,6 +3,7 @@ import {
   Object3D, Pressed, Quaternion, Vector3,
 } from '@iwsdk/core';
 import { Guide } from './guide-component.js';
+import { NikhilFace } from './nikhil-face.js';
 import { voice } from './voice.js';
 
 export class GuideSystem extends createSystem({
@@ -15,12 +16,12 @@ export class GuideSystem extends createSystem({
   private readonly idleHead = new Quaternion();
   private head!: Object3D;
   private jaw!: Object3D;
-  private weights!: number[];
-  private lips!: number;
-  private blink!: number;
+  private face!: NikhilFace;
+  private tongue!: Object3D;
+  private tongueRest = 0;
   private nextBlink = 2;
   private speaking = false;
-  private mouth = 0;
+  private missingFrames = 0;
 
   init(): void {
     const nikhil = this.world.requireSceneObject('nikhil');
@@ -32,11 +33,9 @@ export class GuideSystem extends createSystem({
     this.head = nikhil.getObjectByName('CC_Base_Head')!;
     this.jaw = nikhil.getObjectByName('CC_Base_JawRoot')!;
     const face = nikhil.getObjectByProperty('isSkinnedMesh', true) as Mesh;
-    const targets = face.morphTargetDictionary!;
-    this.weights = face.morphTargetInfluences!;
-    this.lips = targets.V_Open;
-    this.blink = targets.Eyes_Blink;
-    this.weights[targets.Mouth_Smile] = 0.2;
+    this.face = new NikhilFace(face.morphTargetDictionary!, face.morphTargetInfluences!);
+    this.tongue = nikhil.getObjectByName('CC_Base_Tongue03')!;
+    this.tongueRest = this.tongue.position.x;
 
     this.cleanupFuncs.push(
       this.queries.selected.subscribe('qualify', entity => {
@@ -69,14 +68,15 @@ export class GuideSystem extends createSystem({
       this.head.quaternion.slerp(this.idleHead, 0.2);
     }
 
-    // Nikhil's V_Open shapes the lips. His jaw pivots separately around local Z.
-    const target = this.speaking ? Math.min(0.85, voice.outputLevel() * 3.5) : 0;
-    this.mouth = MathUtils.damp(this.mouth, target, 20, delta);
-    this.jaw.rotation.z = Math.PI / 2 + this.mouth * 0.28;
-    this.weights[this.lips] = this.mouth;
-
+    const frame = this.face.playback.sample(voice.blendshapes, delta);
+    this.missingFrames = this.speaking && !frame ? this.missingFrames + delta : 0;
+    const fallback = this.missingFrames > 0.15 ? voice.outputLevel() : 0;
     const elapsed = this.mixer.time - this.nextBlink;
-    this.weights[this.blink] = Math.max(0, 1 - Math.abs(elapsed - 0.1) / 0.1);
+    const blink = Math.max(0, 1 - Math.abs(elapsed - 0.1) / 0.1);
     if (elapsed > 0.2) this.nextBlink = this.mixer.time + MathUtils.randFloat(2.5, 5);
+
+    // The idle clip keys both bones. Apply speech offsets after the mixer.
+    this.jaw.rotation.z = Math.PI / 2 + this.face.update(frame, delta, blink, fallback);
+    this.tongue.position.x = this.tongueRest + this.face.tongue * 1.2;
   }
 }

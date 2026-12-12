@@ -18,18 +18,12 @@ const root = model.getRoot();
 const mesh = root.listMeshes()[0];
 const primitive = mesh.listPrimitives()[0];
 
-// Avoid uploading 121 morph targets and three 4K textures to the headset.
-const keep = ['V_Open', 'Eyes_Blink', 'Mouth_Smile'];
+// Preserve the full Reallusion face rig, including the source target order.
 const names = mesh.getExtras().targetNames;
-const retained = names.filter(name => keep.includes(name));
-if (retained.length !== keep.length) throw new Error('Unexpected Nikhil face rig');
-primitive.listTargets().forEach((target, i) => {
-  if (!keep.includes(names[i])) {
-    for (const attribute of target.listAttributes()) attribute.dispose();
-    target.dispose();
-  }
-});
-mesh.setExtras({ targetNames: retained }).setWeights(retained.map(() => 0));
+if (names.length !== 121 || new Set(names).size !== 121 || primitive.listTargets().length !== 121) {
+  throw new Error('Expected all 121 Nikhil blendshapes');
+}
+mesh.setWeights(names.map(() => 0));
 
 for (const texture of root.listTextures()) {
   if (texture.getSize()[0] <= 1024) continue;
@@ -78,4 +72,4 @@ for (const channel of source.listChannels()) {
   idle.addSampler(sampler).addChannel(model.createAnimationChannel()
     .setSampler(sampler).setTargetNode(bone).setTargetPath(channel.getTargetPath()));
 }
-await io.write('public/nikhil.glb', model);
+await io.write('public/nikhil-121.glb', model);

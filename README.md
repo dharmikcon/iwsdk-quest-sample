@@ -10,13 +10,20 @@ character and API key.
 
 Nikhil comes from [Convai's Reallusion demo](https://github.com/Conv-AI/Reallusion-web/tree/772e8d96349e9361e959f964a16eaf4c3eea464b).
 During `npm ci`, the `prepare` script downloads the model and idle animation
-from that revision, combines them, and reduces texture and facial animation
-data for Quest. Run `npm run prepare` to regenerate `public/nikhil.glb`.
+from that revision, combines them, resizes the textures for Quest, and keeps
+all 121 facial blendshapes. Run `npm run prepare` to regenerate `public/nikhil-121.glb`.
 The browser loads the optimized model from the same host as the app.
 
 Your Convai character ID controls the personality and voice. Nikhil appears
-with any ID. Incoming voice volume drives his jaw and lips for approximate
-speech motion while the idle animation loops.
+with any ID. The Web SDK requests [Convai ARKit lip sync](https://docs.convai.com/api-docs/plugins-and-integrations/web-plugins/convai-web-sdk/lipsync-and-blendshape).
+The scene plays facial frames at the stream's frame rate. It maps 51 facial
+channels by name, uses the tongue signal for the tongue bone, and combines
+signals with idle blinks and smiles to animate the other 70 shapes. These
+extra shapes are derived locally. If the stream has no frames during speech,
+voice volume provides basic jaw motion until they arrive.
+
+Run `npm test` on Node 22.12 or newer to check the generated rig and playback
+with synthetic frames using the SDK queue. No API key is needed.
 
 1. Open the [playground](https://dharmikcon.github.io/iwsdk-quest-sample/) in
    Quest Browser and expand **Convai voice chat** before entering VR.

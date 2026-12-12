@@ -134,6 +134,7 @@ function setupVoice() {
       const { ConvaiClient, AudioRenderer } = await import('@convai/web-sdk/vanilla');
       if (id !== attempt) return;
       const current = new ConvaiClient({ characterId, apiKey, enableVideo: false,
+        enableLipsync: true, blendshapeConfig: { format: 'arkit' },
         startWithAudioOn: false, startWithVideoOn: false, logRtviMessages: false });
       client = current;
       unsubscribe = [
@@ -169,6 +170,7 @@ function setupVoice() {
   return {
     toggle,
     endChat,
+    get blendshapes() { return client?.blendshapeQueue; },
     outputLevel() {
       let level = 0;
       client?.room.remoteParticipants.forEach(participant => {
