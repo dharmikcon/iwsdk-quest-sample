@@ -27,11 +27,11 @@ with synthetic frames using the SDK queue. No API key is needed.
 
 1. Open the [playground](https://dharmikcon.github.io/iwsdk-quest-sample/) in
    Quest Browser and expand **Convai voice chat** before entering VR.
-2. Paste your character ID and Convai API key. Select **Connect voice** and
-   allow the microphone prompt. Wait for **Mic off**, then select **Enter VR**.
-3. Point at Nikhil's torso and press the trigger once. When **Mic on**
-   appears, speak naturally. Nikhil answers through the headset. Press
-   again to mute. The panel shows when Convai is listening, thinking or speaking.
+2. Paste your character ID and Convai API key. Select **Connect voice**.
+   Wait for **Connected. Mic off.** The browser has not opened the mic yet.
+3. Select **Turn mic on** and allow the microphone prompt if shown.
+   When **Mic on** appears, select **Enter VR**. Speak to Nikhil and point
+   at his torso with the trigger to mute or unmute.
 4. Select **End chat** on the panel or exit VR to disconnect. To start a new
    session, return to the browser and enter your credentials again.
 
@@ -41,8 +41,12 @@ controls and reload the page when you want to retry VR.
 
 The same setup works on the local HTTPS server. Desktop users can turn the mic
 on and off from the form. If access is denied, enable the site's microphone
-permission in the browser and reconnect. If voice fails, check the character ID,
-API key, network and available Convai usage.
+permission in Quest Browser and select **Turn mic on** again.
+
+If **Contacting Convai** times out, check internet access. If **Joining the
+voice room** times out, try another network or a hotspot. If **Starting
+microphone** times out, close other apps using the mic and reconnect.
+**Cancel** or **End chat** stops the current attempt.
 
 For this personal test, the browser sends your key directly to Convai through
 the Web SDK. The app does not save it in browser storage, a URL or the build.
