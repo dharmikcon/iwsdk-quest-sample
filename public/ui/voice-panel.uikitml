@@ -63,7 +63,7 @@
     <div class="eyebrow">CONVAI   /   VOICE CHAT</div>
     <span id="voice-heading" class="heading">Voice off</span>
     <span id="voice-hint" class="body">Connect before entering VR.</span>
-    <span id="voice-detail" class="body">Select Explorer for a chime.</span>
+    <span id="voice-detail" class="body">Select Nikhil for a chime.</span>
   </div>
   <Button id="end-chat" class="button" style="display: none">
     <ButtonLabel>End chat</ButtonLabel>

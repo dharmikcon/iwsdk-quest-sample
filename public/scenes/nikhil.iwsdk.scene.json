@@ -208,11 +208,11 @@
       },
       "children": [
         {
-          "id": "explorer",
-          "name": "Explorer",
+          "id": "nikhil",
+          "name": "Nikhil",
           "content": {
             "type": "asset",
-            "asset": "explorer",
+            "asset": "nikhil",
             "castShadow": true
           },
           "transform": {
@@ -229,7 +229,7 @@
           }
         },
         {
-          "id": "explorer-contact",
+          "id": "nikhil-contact",
           "name": "Contact Shadow",
           "transform": {
             "position": [0, 0.002, 0.025]

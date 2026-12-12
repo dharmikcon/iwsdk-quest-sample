@@ -6,7 +6,7 @@ export class VoiceSystem extends createSystem({
   selected: { required: [Guide, Pressed] },
 }) {
   init(): void {
-    const guide = this.world.requireSceneEntity('explorer');
+    const guide = this.world.requireSceneEntity('nikhil');
     const panel = this.world.getSceneObject<UIKitMLAsset>('welcome-panel');
     const station = this.world.getSceneObject<UIKitMLAsset>('select-label');
     const heading = panel?.getElementById<UIKit.Text>('voice-heading');
@@ -23,7 +23,7 @@ export class VoiceSystem extends createSystem({
       heading?.setProperties({ text: title, color: live ? '#c8f570' : '#fafaf7' });
       hint?.setProperties({ text: instruction });
       detail?.setProperties({ text: active && !live && next !== 'muted' ? 'Mic off. Select to talk.' : action });
-      micState?.setProperties({ text: active ? (live ? 'Mic on' : 'Mic off') : 'Explorer',
+      micState?.setProperties({ text: active ? (live ? 'Mic on' : 'Mic off') : 'Nikhil',
         color: live ? '#c8f570' : '#fafaf7' });
       micAction?.setProperties({ text: active ? (live ? 'Select to mute' : 'Select to talk') :
         (next === 'connecting' ? 'Connecting...' : 'Select to hear a chime') });

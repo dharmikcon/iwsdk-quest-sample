@@ -4,6 +4,7 @@ node_modules/
 
 # Build outputs
 dist/
+public/nikhil.glb
 *.tsbuildinfo
 
 # Environment files

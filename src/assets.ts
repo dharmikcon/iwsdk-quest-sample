@@ -38,11 +38,10 @@ export default defineAssets({
   'graphite-ring': createGraphiteRing(),
   'gallery-set': createGallerySet(),
   'sideboard-set': createSideboardSet(),
-  // The same rig and animation clips as Convai's talking-avatar demo.
-  explorer: {
-    url: 'https://cdn.jsdelivr.net/gh/Conv-AI/Convai-JS-SDK-Alpha@36e0141b1413bb0abb8ebdf077becaa0281d2db1/demo/talking-avatar/public/explorer.glb',
+  nikhil: {
+    url: publicAssetUrl('nikhil.glb'),
     type: AssetType.GLTF,
-    name: 'Explorer',
+    name: 'Nikhil',
     priority: 'lazy',
   },
   'welcome-panel': uikitml('voice-panel.uikitml', 'Welcome Panel'),

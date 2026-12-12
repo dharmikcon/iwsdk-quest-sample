@@ -1,13 +1,13 @@
 import type { AudioRenderer, ConvaiClient } from '@convai/web-sdk/vanilla';
 
 export const voiceCopy = {
-  offline: ['Voice off', 'Connect before entering VR.', 'Select Explorer for a chime.'],
+  offline: ['Voice off', 'Connect before entering VR.', 'Select Nikhil for a chime.'],
   connecting: ['Connecting', 'Allow microphone access.', 'Your mic starts off.'],
-  muted: ['Mic off', 'Select Explorer to talk.', 'Select again to mute.'],
-  ready: ['Mic on', 'Say hello to Explorer.', 'Select Explorer to mute.'],
-  listening: ['Listening', 'Go ahead. I can hear you.', 'Select Explorer to mute.'],
-  thinking: ['Thinking', 'Getting a reply.', 'Select Explorer to mute.'],
-  speaking: ['Speaking', 'Explorer is replying.', 'Select Explorer to mute.'],
+  muted: ['Mic off', 'Select Nikhil to talk.', 'Select again to mute.'],
+  ready: ['Mic on', 'Say hello to Nikhil.', 'Select Nikhil to mute.'],
+  listening: ['Listening', 'Go ahead. I can hear you.', 'Select Nikhil to mute.'],
+  thinking: ['Thinking', 'Getting a reply.', 'Select Nikhil to mute.'],
+  speaking: ['Speaking', 'Nikhil is replying.', 'Select Nikhil to mute.'],
   failed: ['Voice unavailable', 'Exit VR to reconnect.', 'Check your key and mic.'],
 } as const;
 
