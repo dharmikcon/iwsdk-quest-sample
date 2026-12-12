@@ -6,14 +6,20 @@ three interactive stations, a walkable studio, spatial UI, and a flat-page
 on the headset. Exploring needs no APK or account. Voice chat uses your Convai
 character and API key.
 
-## Talk to the robot
+## Talk to Explorer
+
+Explorer is the animated 3D model from [Convai's talking-avatar demo](https://github.com/Conv-AI/Convai-JS-SDK-Alpha/tree/36e0141b1413bb0abb8ebdf077becaa0281d2db1/demo/talking-avatar).
+The app loads the model from jsDelivr using a pinned revision. Your Convai
+character ID controls the personality and voice. The same avatar appears with
+any ID. It switches between idle and talking clips, and the incoming audio
+level drives mouth opening. This gives approximate speech motion.
 
 1. Open the [playground](https://dharmikcon.github.io/iwsdk-quest-sample/) in
    Quest Browser and expand **Convai voice chat** before entering VR.
 2. Paste your character ID and Convai API key. Select **Connect voice** and
    allow the microphone prompt. Wait for **Mic off**, then select **Enter VR**.
-3. Point at the center robot and press the trigger once. When **Mic on**
-   appears, speak naturally. The robot answers through the headset. Press
+3. Point at Explorer's torso and press the trigger once. When **Mic on**
+   appears, speak naturally. Explorer answers through the headset. Press
    again to mute. The panel shows when Convai is listening, thinking or speaking.
 4. Select **End chat** on the panel or exit VR to disconnect. To start a new
    session, return to the browser and enter your credentials again.
@@ -69,8 +75,8 @@ stops a managed background session. Press Ctrl+C to stop a foreground session.
 - **Grab station:** aim the controller ray at a shape, hold the trigger, and
   move the controller. Release to let go. These are floating manipulable objects;
   gravity/throwing physics is disabled in this sample.
-- **Robot station:** select to toggle your microphone during a chat. Without a
-  chat, the robot plays a chime. It turns toward the viewer.
+- **Explorer station:** select to toggle your microphone during a chat. Without a
+  chat, Explorer plays a chime. It turns toward the viewer.
 - **Spin station:** point at the ring and hold the trigger to rotate it.
 - **Movement:** use the thumbsticks. The scene floor is registered as walkable.
 - **Exit:** use the spatial panel's **Exit to Browser** control or the headset's
@@ -112,11 +118,11 @@ configured.
 ## Edit the sample
 
 - `iwsdk.config.json`: VR features, camera, scene and asset module selection.
-- `public/scenes/main.iwsdk.scene.json`: scene layout and interaction components.
+- `public/scenes/explorer.iwsdk.scene.json`: scene layout and interaction components.
 - `src/scene-assets/`: procedural studio geometry.
-- `src/robot.ts`: robot behavior and audio interaction.
+- `src/guide.ts`: avatar animation and audio interaction.
 - `src/voice.ts` handles the Convai Web SDK and browser microphone controls.
-- `src/voice-system.ts` connects the robot and spatial panels to the voice session.
+- `src/voice-system.ts` connects Explorer and spatial panels to the voice session.
 - `src/panel.ts`: spatial Enter/Exit controls.
 - `src/launcher.ts` and `index.html`: page launcher, loading state and error feedback.
 - `vite.config.ts`: LAN binding and fixed port; IWSDK's plugin supplies HTTPS.

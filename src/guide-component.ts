@@ -7,6 +7,6 @@
 
 import { createComponent, Types } from '@iwsdk/core';
 
-export const Robot = createComponent('Robot', {
+export const Guide = createComponent('Guide', {
   voiceState: { type: Types.String, default: 'offline' },
 });

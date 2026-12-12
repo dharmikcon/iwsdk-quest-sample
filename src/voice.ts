@@ -1,13 +1,13 @@
 import type { AudioRenderer, ConvaiClient } from '@convai/web-sdk/vanilla';
 
 export const voiceCopy = {
-  offline: ['Voice off', 'Connect before entering VR.', 'Select the robot for a chime.'],
+  offline: ['Voice off', 'Connect before entering VR.', 'Select Explorer for a chime.'],
   connecting: ['Connecting', 'Allow microphone access.', 'Your mic starts off.'],
-  muted: ['Mic off', 'Select the robot to talk.', 'Select again to mute.'],
-  ready: ['Mic on', 'Say hello to the robot.', 'Select the robot to mute.'],
-  listening: ['Listening', 'Go ahead. I can hear you.', 'Select the robot to mute.'],
-  thinking: ['Thinking', 'Getting a reply.', 'Select the robot to mute.'],
-  speaking: ['Speaking', 'The robot is replying.', 'Select the robot to mute.'],
+  muted: ['Mic off', 'Select Explorer to talk.', 'Select again to mute.'],
+  ready: ['Mic on', 'Say hello to Explorer.', 'Select Explorer to mute.'],
+  listening: ['Listening', 'Go ahead. I can hear you.', 'Select Explorer to mute.'],
+  thinking: ['Thinking', 'Getting a reply.', 'Select Explorer to mute.'],
+  speaking: ['Speaking', 'Explorer is replying.', 'Select Explorer to mute.'],
   failed: ['Voice unavailable', 'Exit VR to reconnect.', 'Check your key and mic.'],
 } as const;
 
@@ -169,6 +169,13 @@ function setupVoice() {
   return {
     toggle,
     endChat,
+    outputLevel() {
+      let level = 0;
+      client?.room.remoteParticipants.forEach(participant => {
+        level = Math.max(level, participant.audioLevel);
+      });
+      return level;
+    },
     subscribe(listener: (state: VoiceState) => void) {
       listeners.add(listener);
       listener(snapshot);

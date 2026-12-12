@@ -201,47 +201,22 @@
       ]
     },
     {
-      "id": "select-plinth",
-      "name": "Select Plinth",
-      "content": {
-        "type": "asset",
-        "asset": "plinth",
-        "castShadow": true,
-        "receiveShadow": true
-      },
+      "id": "voice-station",
+      "name": "Voice Station",
       "transform": {
-        "position": [0, 0.035, -1.5]
+        "position": [0, 0.035, -1.46]
       },
       "children": [
         {
-          "id": "select-plinth-contact",
-          "name": "Contact Shadow",
-          "transform": {
-            "position": [0, 0.002, 0]
-          },
-          "components": {
-            "ContactShadow": {
-              "size": [0.8, 0.8],
-              "height": 0.0016
-            }
-          }
-        },
-        {
-          "id": "robot",
-          "name": "Robot",
-          "metadata": {
-            "iwsdk.validation": {
-              "allowFloating": true
-            }
-          },
+          "id": "explorer",
+          "name": "Explorer",
           "content": {
             "type": "asset",
-            "asset": "robot",
+            "asset": "explorer",
             "castShadow": true
           },
           "transform": {
-            "position": [0, 1.2, -0.02],
-            "scale": 0.6
+            "scale": 0.94
           },
           "components": {
             "AudioSource": {
@@ -250,18 +225,18 @@
               "playbackMode": "fade-restart"
             },
             "RayInteractable": {},
-            "Robot": {}
+            "Guide": {}
           }
         },
         {
-          "id": "robot-contact",
+          "id": "explorer-contact",
           "name": "Contact Shadow",
           "transform": {
-            "position": [0, 0.921, -0.02]
+            "position": [0, 0.002, 0.025]
           },
           "components": {
             "ContactShadow": {
-              "size": [0.37, 0.37],
+              "size": [0.52, 0.45],
               "height": 0.00074
             }
           }
@@ -274,9 +249,9 @@
             "asset": "label-select"
           },
           "transform": {
-            "position": [0, 0.94, 0.358],
-            "rotationDeg": [-32, 0, 0],
-            "scale": 0.12
+            "position": [0.56, 1.54, -0.2],
+            "rotationDeg": [0, -18, 0],
+            "scale": 0.105
           }
         }
       ]
@@ -363,9 +338,9 @@
         "asset": "welcome-panel"
       },
       "transform": {
-        "position": [0, 2.3, -5.15],
+        "position": [0, 2.7, -3.7],
         "rotationDeg": [-6, 0, 0],
-        "scale": 0.46
+        "scale": 0.38
       },
       "components": {
         "PokeInteractable": {},

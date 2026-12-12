@@ -8,7 +8,7 @@
 import { World } from '@iwsdk/core';
 import projectOptions from 'virtual:iwsdk-project';
 import { PanelSystem } from './panel.js';
-import { RobotSystem } from './robot.js';
+import { GuideSystem } from './guide.js';
 import { LauncherSystem } from './launcher.js';
 import { VoiceSystem } from './voice-system.js';
 
@@ -17,7 +17,7 @@ export async function startScene(): Promise<void> {
     document.getElementById('scene-container') as HTMLDivElement,
     projectOptions,
   );
-  world.registerSystem(RobotSystem);
+  world.registerSystem(GuideSystem);
   world.registerSystem(PanelSystem);
   world.registerSystem(LauncherSystem);
   world.registerSystem(VoiceSystem);

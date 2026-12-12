@@ -22,18 +22,6 @@ import {
 
 const publicAssetUrl = (filePath: string): string =>
   `${import.meta.env.BASE_URL}${filePath.replace(/^\/+/u, '')}`;
-const DEFAULT_STOCK_ASSET_BASE =
-  'https://cdn.jsdelivr.net/npm/@iwsdk/example-assets@0.4.2/assets';
-const configuredStockAssetBase =
-  import.meta.env.VITE_IWSDK_EXAMPLE_ASSET_BASE_URL?.trim();
-const stockAssetBase = (
-  configuredStockAssetBase || DEFAULT_STOCK_ASSET_BASE
-).replace(/\/+$/u, '');
-
-function stockAssetUrl(assetId: string, fileName: string): string {
-  return `${stockAssetBase}/${assetId}/${fileName}`;
-}
-
 const uikitml = (fileName: string, name: string) => ({
   url: publicAssetUrl(`ui/${fileName}`),
   type: AssetType.UIKitML,
@@ -50,10 +38,11 @@ export default defineAssets({
   'graphite-ring': createGraphiteRing(),
   'gallery-set': createGallerySet(),
   'sideboard-set': createSideboardSet(),
-  robot: {
-    url: stockAssetUrl('robot', 'robot.gltf'),
+  // The same rig and animation clips as Convai's talking-avatar demo.
+  explorer: {
+    url: 'https://cdn.jsdelivr.net/gh/Conv-AI/Convai-JS-SDK-Alpha@36e0141b1413bb0abb8ebdf077becaa0281d2db1/demo/talking-avatar/public/explorer.glb',
     type: AssetType.GLTF,
-    name: 'Robot',
+    name: 'Explorer',
     priority: 'lazy',
   },
   'welcome-panel': uikitml('voice-panel.uikitml', 'Welcome Panel'),
