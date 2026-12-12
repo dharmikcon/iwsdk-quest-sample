@@ -1,0 +1,96 @@
+# Quest Playground — IWSDK local-network sample
+
+A TypeScript / IWSDK 1.2.0 VR sample based on Meta's official starter. It includes
+three interactive stations, a walkable studio, spatial UI, and a flat-page
+**Enter VR** button. The computer serves the app; Quest Browser renders it locally
+on the headset. No APK or account is needed.
+
+## Test on GitHub Pages
+
+Open **https://dharmikcon.github.io/iwsdk-quest-sample/** in Quest Browser and
+select **Enter VR**. This public HTTPS version works over the internet, so the
+computer can be turned off and the headset does not need to share its Wi-Fi.
+The local development certificate warning does not apply to GitHub Pages.
+
+The `.github/workflows/pages.yml` workflow type-checks, builds, and publishes
+`dist/` on every push to `main`, or when manually run from GitHub's Actions tab.
+GitHub Pages must use **GitHub Actions** as its publishing source in repository
+Settings → Pages. Relative asset URLs (`base: './'`) support the repository subpath.
+
+## Run on Quest over Wi-Fi
+
+```sh
+cd iwsdk-quest-sample
+npm ci                 # only needed on a fresh checkout
+npm run dev:lan
+```
+
+1. Connect the computer and Quest to the same local network.
+2. In another terminal, run `npm run dev:status`. Find `runtimeUrls.network`.
+3. Open that **https://COMPUTER_IP:8081/** address in Quest Browser.
+4. Accept the expected local development certificate warning using the browser's
+   Advanced / Proceed option. IWSDK generates the certificate locally; it does
+   not install a root certificate into your system trust store.
+5. Select **Enter VR** and allow the immersive-session permission if prompted.
+
+Keep the server terminal open. The fixed port is 8081; an occupied port fails
+explicitly instead of silently changing the headset URL. `npm run dev:down`
+stops a managed background session. Press Ctrl+C to stop a foreground session.
+
+## Try the scene
+
+- **Grab station:** aim the controller ray at a shape, hold the trigger, and
+  move the controller. Release to let go. These are floating manipulable objects;
+  gravity/throwing physics is disabled in this sample.
+- **Robot station:** point and press the trigger to make the robot respond with
+  a chime. It turns toward the viewer.
+- **Spin station:** point at the ring and hold the trigger to rotate it.
+- **Movement:** use the thumbsticks. The scene floor is registered as walkable.
+- **Exit:** use the spatial panel's **Exit to Browser** control or the headset's
+  system controls. Reload the page to reset the scene.
+
+## Develop and verify
+
+```sh
+npm run dev            # desktop managed browser and scene editor
+npm run typecheck
+npm run build          # static output in dist/
+npm run dev:status
+npm run dev:down
+```
+
+Desktop testing uses IWER, IWSDK's browser-based headset emulator. It activates
+on localhost and skips native Quest Browser. The `dev:lan` command serves the
+same development app without opening a managed desktop browser. Use `dev:lan`
+for headset development. To test `dist/`, serve it with an HTTPS static server:
+ordinary HTTP static hosting cannot start immersive WebXR on a LAN IP.
+Production hosting must also use HTTPS.
+
+The LAN connection is for serving this single-user sample; it does not synchronize
+multiple headsets. Some SDK assets, including controller profile visuals and UI
+fonts, may need internet access on first load; fully offline operation is not
+configured.
+
+## If the headset cannot connect
+
+- Use the computer's network IP, not `localhost` (which means the headset itself).
+- Include `https://` and `:8081`, and accept the local certificate warning.
+- Check `npm run dev:status` again if the computer changes Wi-Fi/IP address.
+- Allow Node's incoming connection if the macOS firewall asks.
+- Guest Wi-Fi, client isolation, corporate networks, and VPNs can block device-to-device access.
+- If needed, connect an authorized Quest via USB with developer mode enabled,
+  run `adb reverse tcp:8081 tcp:8081`, then open `https://localhost:8081/`
+  in Quest Browser. Remove that fallback with `adb reverse --remove tcp:8081`.
+
+## Edit the sample
+
+- `iwsdk.config.json`: VR features, camera, scene and asset module selection.
+- `public/scenes/main.iwsdk.scene.json`: scene layout and interaction components.
+- `src/scene-assets/`: procedural studio geometry.
+- `src/robot.ts`: robot behavior and audio interaction.
+- `src/panel.ts`: spatial Enter/Exit controls.
+- `src/launcher.ts` and `index.html`: page launcher, loading state and error feedback.
+- `vite.config.ts`: LAN binding and fixed port; IWSDK's plugin supplies HTTPS.
+
+References: [Meta's setup guide](https://developers.meta.com/vr/documentation/iwsdk/guides/01-project-setup/)
+and [IWSDK headset testing](https://iwsdk.dev/guides/02-testing-experience).
