@@ -1,5 +1,5 @@
 <!--
-  Station label. Plain divs keep these colors in both color schemes.
+  Voice station label. Plain divs keep these colors in both color schemes.
 -->
 <style>
   .label {

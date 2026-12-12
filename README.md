@@ -18,6 +18,10 @@ character and API key.
 4. Select **End chat** on the panel or exit VR to disconnect. To start a new
    session, return to the browser and enter your credentials again.
 
+Voice controls load independently of the VR scene. You can connect while the
+scene loads. If the scene fails, you can still use the browser microphone
+controls and reload the page when you want to retry VR.
+
 The same setup works on the local HTTPS server. Desktop users can turn the mic
 on and off from the form. If access is denied, enable the site's microphone
 permission in the browser and reconnect. If voice fails, check the character ID,
@@ -111,7 +115,8 @@ configured.
 - `public/scenes/main.iwsdk.scene.json`: scene layout and interaction components.
 - `src/scene-assets/`: procedural studio geometry.
 - `src/robot.ts`: robot behavior and audio interaction.
-- `src/voice.ts`: Convai Web SDK, microphone controls and spatial voice status.
+- `src/voice.ts` handles the Convai Web SDK and browser microphone controls.
+- `src/voice-system.ts` connects the robot and spatial panels to the voice session.
 - `src/panel.ts`: spatial Enter/Exit controls.
 - `src/launcher.ts` and `index.html`: page launcher, loading state and error feedback.
 - `vite.config.ts`: LAN binding and fixed port; IWSDK's plugin supplies HTTPS.

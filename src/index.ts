@@ -1,29 +1,14 @@
-/**
- * Copyright (c) Meta Platforms, Inc. and affiliates.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
+import './voice.js';
 
-import { World } from '@iwsdk/core';
-import projectOptions from 'virtual:iwsdk-project';
-import { PanelSystem } from './panel.js';
-import { RobotSystem } from './robot.js';
-import { LauncherSystem } from './launcher.js';
-import { VoiceSystem } from './voice.js';
+const status = document.getElementById('status')!;
+const slowScene = window.setTimeout(() => {
+  status.textContent = 'The VR scene is still loading. You can use voice chat now.';
+}, 12000);
 
-World.create(
-  document.getElementById('scene-container') as HTMLDivElement,
-  projectOptions,
-).then((world) => {
-  world.registerSystem(RobotSystem);
-  world.registerSystem(PanelSystem);
-  world.registerSystem(LauncherSystem);
-  world.registerSystem(VoiceSystem);
-}).catch((error: unknown) => {
-  console.error('Unable to initialize Quest Playground', error);
-  const status = document.getElementById('status');
-  if (status) {
-    status.textContent = 'The scene could not load. Check the server is running, then reload this page.';
-  }
-});
+import('./scene.js')
+  .then(({ startScene }) => startScene())
+  .catch((error: unknown) => {
+    console.error('Unable to initialize Quest Playground', error);
+    status.textContent = 'The VR scene could not load. Voice chat is still available. Reload to retry VR.';
+  })
+  .finally(() => clearTimeout(slowScene));

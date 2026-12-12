@@ -45,11 +45,11 @@
           <label>Character ID<input id="character" required spellcheck="false" autocapitalize="off" /></label>
           <label>Convai API key<input id="api-key" type="password" required autocomplete="off" spellcheck="false" autocapitalize="off" /></label>
           <p>Allow microphone access here before entering VR. The mic starts off. Your key goes directly to Convai and is kept only for this chat.</p>
-          <button id="connect" disabled>Connect voice</button>
+          <button id="connect" type="submit" disabled>Connect voice</button>
         </form>
         <button id="mic" type="button" hidden>Turn mic on</button>
         <button class="secondary" id="disconnect" type="button" hidden>End chat</button>
-        <p id="voice-status" role="status">Voice is optional. You can explore without it.</p>
+        <p id="voice-status" role="status">Loading voice controls… If this message stays here, reload the page.</p>
       </details>
       <p id="status" role="status">Loading the scene…</p>
       <button id="enter-vr" type="button" disabled>Enter VR</button>
