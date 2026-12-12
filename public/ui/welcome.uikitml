@@ -60,11 +60,14 @@
 </style>
 <Panel class="panel-root">
   <div class="panel-content">
-    <div class="eyebrow">IMMERSIVE WEB SDK</div>
-    <div class="heading">Hello, Immersive Web!</div>
-    <div class="body">Try each station around you,</div>
-    <div class="body">then make this scene your own.</div>
+    <div class="eyebrow">CONVAI   /   VOICE CHAT</div>
+    <span id="voice-heading" class="heading">Voice off</span>
+    <span id="voice-hint" class="body">Connect before entering VR.</span>
+    <span id="voice-detail" class="body">Select the robot for a chime.</span>
   </div>
+  <Button id="end-chat" class="button" style="display: none">
+    <ButtonLabel>End chat</ButtonLabel>
+  </Button>
   <Button id="xr-button" class="button">
     <ButtonIcon>
       <RectangleGoggles></RectangleGoggles>

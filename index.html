@@ -8,11 +8,12 @@
     />
     <link rel="icon" href="data:," />
     <meta name="theme-color" content="#181a22" />
-    <title>Quest Playground · IWSDK</title>
+    <title>Quest Playground · Convai</title>
     <style>
       body { margin: 0; font-family: system-ui, sans-serif; background: #181a22; }
       #launcher { position: fixed; z-index: 10; bottom: 24px; left: 24px;
-        max-width: 340px; padding: 20px; border-radius: 18px; color: #f7f8fb;
+        width: min(340px, calc(100vw - 80px)); max-height: calc(100dvh - 88px); overflow: auto;
+        padding: 20px; border-radius: 18px; color: #f7f8fb;
         background: #181a22ee; box-shadow: 0 8px 32px #0003; }
       #launcher[hidden] { display: none; }
       h1 { margin: 0 0 8px; font-size: 22px; }
@@ -22,6 +23,14 @@
         background: #c8f570; color: #18220a; font: 700 16px system-ui; cursor: pointer; }
       button:disabled { opacity: .5; cursor: wait; }
       button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+      details { margin: 12px 0; border-block: 1px solid #414552; padding: 12px 0; }
+      summary { cursor: pointer; font-weight: 650; }
+      label { display: block; margin: 10px 0; font-size: 14px; }
+      input { display: block; box-sizing: border-box; width: 100%; padding: 10px;
+        margin-top: 4px; border: 1px solid #626777; border-radius: 8px;
+        background: #10121a; color: white; font-size: 16px; }
+      #voice-status { color: #c8f570; }
+      .secondary { color: #fff; background: #404658; }
       @media (max-width: 600px) { #launcher { bottom: 12px; left: 12px; right: 12px; padding: 16px; } }
     </style>
   </head>
@@ -29,8 +38,19 @@
     <div id="scene-container"></div>
     <aside id="launcher" aria-label="Quest Playground controls">
       <h1>Quest Playground</h1>
-      <p>Point and hold the trigger to move the shapes or spin the ring. Select the robot to hear it chime.</p>
-      <p>Use the thumbsticks to explore. Open this page in Quest Browser, then select Enter VR.</p>
+      <p>Grab the shapes, spin the ring or talk to the robot. Use the thumbsticks to explore.</p>
+      <details id="voice-setup">
+        <summary>Convai voice chat</summary>
+        <form id="voice-form" autocomplete="off">
+          <label>Character ID<input id="character" required spellcheck="false" autocapitalize="off" /></label>
+          <label>Convai API key<input id="api-key" type="password" required autocomplete="off" spellcheck="false" autocapitalize="off" /></label>
+          <p>Allow microphone access here before entering VR. The mic starts off. Your key goes directly to Convai and is kept only for this chat.</p>
+          <button id="connect" disabled>Connect voice</button>
+        </form>
+        <button id="mic" type="button" hidden>Turn mic on</button>
+        <button class="secondary" id="disconnect" type="button" hidden>End chat</button>
+        <p id="voice-status" role="status">Voice is optional. You can explore without it.</p>
+      </details>
       <p id="status" role="status">Loading the scene…</p>
       <button id="enter-vr" type="button" disabled>Enter VR</button>
     </aside>

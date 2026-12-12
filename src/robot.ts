@@ -21,9 +21,10 @@ export class RobotSystem extends createSystem({
   private robotPosition = new Vector3();
 
   init(): void {
-    this.queries.robotClicked.subscribe('qualify', (entity) => {
-      AudioUtils.play(entity);
-    });
+    this.cleanupFuncs.push(this.queries.robotClicked.subscribe('qualify', (entity) => {
+      const voice = entity.getValue(Robot, 'voiceState');
+      if (voice === 'offline' || voice === 'failed') AudioUtils.play(entity);
+    }));
   }
 
   update(): void {

@@ -3,7 +3,30 @@
 A TypeScript / IWSDK 1.2.0 VR sample based on Meta's official starter. It includes
 three interactive stations, a walkable studio, spatial UI, and a flat-page
 **Enter VR** button. The computer serves the app; Quest Browser renders it locally
-on the headset. No APK or account is needed.
+on the headset. Exploring needs no APK or account. Voice chat uses your Convai
+character and API key.
+
+## Talk to the robot
+
+1. Open the [playground](https://dharmikcon.github.io/iwsdk-quest-sample/) in
+   Quest Browser and expand **Convai voice chat** before entering VR.
+2. Paste your character ID and Convai API key. Select **Connect voice** and
+   allow the microphone prompt. Wait for **Mic off**, then select **Enter VR**.
+3. Point at the center robot and press the trigger once. When **Mic on**
+   appears, speak naturally. The robot answers through the headset. Press
+   again to mute. The panel shows when Convai is listening, thinking or speaking.
+4. Select **End chat** on the panel or exit VR to disconnect. To start a new
+   session, return to the browser and enter your credentials again.
+
+The same setup works on the local HTTPS server. Desktop users can turn the mic
+on and off from the form. If access is denied, enable the site's microphone
+permission in the browser and reconnect. If voice fails, check the character ID,
+API key, network and available Convai usage.
+
+For this personal test, the browser sends your key directly to Convai through
+the Web SDK. The app does not save it in browser storage, a URL or the build.
+Never commit a key. Each tester supplies their own credentials. For shared
+access billed to one account, use [server-issued tokens](https://docs.convai.com/api-docs/plugins-and-integrations/web-plugins/convai-web-sdk/auth-tokens).
 
 ## Test on GitHub Pages
 
@@ -42,8 +65,8 @@ stops a managed background session. Press Ctrl+C to stop a foreground session.
 - **Grab station:** aim the controller ray at a shape, hold the trigger, and
   move the controller. Release to let go. These are floating manipulable objects;
   gravity/throwing physics is disabled in this sample.
-- **Robot station:** point and press the trigger to make the robot respond with
-  a chime. It turns toward the viewer.
+- **Robot station:** select to toggle your microphone during a chat. Without a
+  chat, the robot plays a chime. It turns toward the viewer.
 - **Spin station:** point at the ring and hold the trigger to rotate it.
 - **Movement:** use the thumbsticks. The scene floor is registered as walkable.
 - **Exit:** use the spatial panel's **Exit to Browser** control or the headset's
@@ -88,6 +111,7 @@ configured.
 - `public/scenes/main.iwsdk.scene.json`: scene layout and interaction components.
 - `src/scene-assets/`: procedural studio geometry.
 - `src/robot.ts`: robot behavior and audio interaction.
+- `src/voice.ts`: Convai Web SDK, microphone controls and spatial voice status.
 - `src/panel.ts`: spatial Enter/Exit controls.
 - `src/launcher.ts` and `index.html`: page launcher, loading state and error feedback.
 - `vite.config.ts`: LAN binding and fixed port; IWSDK's plugin supplies HTTPS.

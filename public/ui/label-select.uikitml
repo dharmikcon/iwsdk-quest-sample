@@ -51,7 +51,7 @@
 <div class="label">
   <div class="number"><span class="digit">2</span></div>
   <div class="text">
-    <span class="title">Select</span>
-    <span class="how">Point at the robot, then select</span>
+    <span id="mic-state" class="title">Robot</span>
+    <span id="mic-action" class="how">Select to hear a chime</span>
   </div>
 </div>

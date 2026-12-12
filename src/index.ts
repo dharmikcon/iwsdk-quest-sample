@@ -10,6 +10,7 @@ import projectOptions from 'virtual:iwsdk-project';
 import { PanelSystem } from './panel.js';
 import { RobotSystem } from './robot.js';
 import { LauncherSystem } from './launcher.js';
+import { VoiceSystem } from './voice.js';
 
 World.create(
   document.getElementById('scene-container') as HTMLDivElement,
@@ -18,6 +19,7 @@ World.create(
   world.registerSystem(RobotSystem);
   world.registerSystem(PanelSystem);
   world.registerSystem(LauncherSystem);
+  world.registerSystem(VoiceSystem);
 }).catch((error: unknown) => {
   console.error('Unable to initialize Quest Playground', error);
   const status = document.getElementById('status');
