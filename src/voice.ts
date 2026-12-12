@@ -17,6 +17,8 @@ interface VoiceState {
   phase: Phase;
   active: boolean;
   live: boolean;
+  micPending: boolean;
+  micError?: boolean;
 }
 
 type ConnectStage = 'loading' | 'convai' | 'room';
@@ -64,7 +66,7 @@ function setupVoice() {
   const status = document.getElementById('voice-status')!;
 
   const listeners = new Set<(state: VoiceState) => void>();
-  let snapshot: VoiceState = { phase: 'offline', active: false, live: false };
+  let snapshot: VoiceState = { phase: 'offline', active: false, live: false, micPending: false };
   let client: ConvaiClient | undefined;
   let renderer: AudioRenderer | undefined;
   let attempt = 0;
@@ -72,6 +74,10 @@ function setupVoice() {
   let connecting = false;
   let timeout: number | undefined;
   let unsubscribe: Array<() => void> = [];
+  const publish = (state: VoiceState) => {
+    snapshot = state;
+    for (const listener of listeners) listener(state);
+  };
   const render = (next: Phase, message?: string) => {
     const [title, instruction] = voiceCopy[next];
     const audio = connecting ? undefined : client?.audioControls;
@@ -87,8 +93,7 @@ function setupVoice() {
     status.textContent = message ?? (next === 'offline' ? 'Voice is optional. You can explore without it.' :
       next === 'muted' ? 'Connected. Mic off. Select Turn mic on before entering VR.' :
       title + '. ' + instruction);
-    snapshot = { phase: next, active, live };
-    for (const listener of listeners) listener(snapshot);
+    publish({ phase: next, active, live, micPending: busy, micError: next === 'muted' && !!message });
   };
 
   const stop = (reason?: string) => {
@@ -129,6 +134,7 @@ function setupVoice() {
     const enabling = !snapshot.live;
     busy = true;
     mic.disabled = true;
+    publish({ ...snapshot, micPending: true, micError: false });
     status.textContent = enabling ? 'Connected. Starting microphone…' : 'Muting microphone…';
     timeout = window.setTimeout(() => {
       if (current === client) stop('Microphone timed out. Close other apps using the mic and reconnect.');
@@ -148,7 +154,10 @@ function setupVoice() {
         clearTimeout(timeout);
         busy = false;
         if (document.hidden) stop();
-        else refresh();
+        else {
+          refresh();
+          if (snapshot.micPending) publish({ ...snapshot, micPending: false });
+        }
       } else {
         await current.disconnect().catch(() => {});
       }

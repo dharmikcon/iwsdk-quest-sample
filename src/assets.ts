@@ -44,6 +44,7 @@ export default defineAssets({
     name: 'Nikhil',
     priority: 'lazy',
   },
+  'mic-control': uikitml('microphone.uikitml', 'Microphone'),
   'welcome-panel': uikitml('voice-panel.uikitml', 'Welcome Panel'),
   'label-grab': uikitml('label-grab.uikitml', 'Grab Label'),
   'label-select': uikitml('label-voice.uikitml', 'Select Label'),

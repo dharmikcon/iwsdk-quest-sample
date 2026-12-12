@@ -30,10 +30,18 @@ with synthetic frames using the SDK queue. No API key is needed.
 2. Paste your character ID and Convai API key. Select **Connect voice**.
    Wait for **Connected. Mic off.** The browser has not opened the mic yet.
 3. Select **Turn mic on** and allow the microphone prompt if shown.
-   When **Mic on** appears, select **Enter VR**. Speak to Nikhil and point
-   at his torso with the trigger to mute or unmute.
-4. Select **End chat** on the panel or exit VR to disconnect. To start a new
+   When **Mic on** appears, select **Enter VR**. You can also mute before
+   entering if you prefer to start speaking later.
+4. Look slightly down and right at the starting position. Tap **Mute mic**
+   or **Turn mic on** with your index finger, point and pinch with either
+   tracked hand, or aim a controller and press the trigger. The button turns
+   green when the mic is live. Selecting Nikhil also toggles the mic.
+5. Select **End chat** on the panel or exit VR to disconnect. To start a new
    session, return to the browser and enter your credentials again.
+
+For hands, enable hand tracking on Quest, set the controllers down and keep
+your hands in view. If the VR button says **Mic offline**, exit to the browser
+and connect voice first.
 
 Voice controls load independently of the VR scene. You can connect while the
 scene loads. If the scene fails, you can still use the browser microphone

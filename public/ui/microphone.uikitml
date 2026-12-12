@@ -1,0 +1,33 @@
+<style>
+  .control {
+    width: 252px;
+    height: 84px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    border-radius: 42px;
+    background-color: #232427;
+    border-width: 2px;
+    border-color: #55575b;
+    cursor: pointer;
+  }
+  .control:hover {
+    border-color: #f5d90a;
+  }
+  .icon {
+    width: 36px;
+    height: 36px;
+    color: #fafaf7;
+  }
+  .label {
+    font-size: 25px;
+    font-weight: 700;
+    color: #fafaf7;
+  }
+</style>
+<div id="mic-toggle" class="control">
+  <MicOff id="muted-icon" class="icon"></MicOff>
+  <Mic id="live-icon" class="icon" style="display: none; color: #18220a"></Mic>
+  <span id="mic-label" class="label">Mic offline</span>
+</div>
